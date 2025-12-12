@@ -1,0 +1,433 @@
+:root {
+  --color-primary: #0a0a0f;
+  --color-secondary: #12121e;
+  --color-tertiary: #1a1a2e;
+  --color-accent: #4CAF50;
+  --color-accent-light: #66BB6A;
+  --color-text: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.8);
+  --color-text-tertiary: rgba(255, 255, 255, 0.6);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-glow: rgba(76, 175, 80, 0.3);
+  --color-card-bg: rgba(26, 26, 46, 0.7);
+  
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px var(--color-glow);
+  
+  --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.curriculum-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, 
+    var(--color-primary) 0%, 
+    var(--color-secondary) 50%, 
+    var(--color-tertiary) 100%);
+  color: var(--color-text);
+  position: relative;
+  overflow: hidden;
+}
+
+.curriculum-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(76, 175, 80, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(33, 150, 243, 0.05) 0%, transparent 50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.curriculum-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  background: var(--color-card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid var(--color-border);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.curriculum-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    var(--color-accent) 0%, 
+    #2196F3 50%, 
+    var(--color-accent) 100%);
+  animation: slideGradient 3s linear infinite;
+}
+
+@keyframes slideGradient {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.curriculum-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #ffffff !important;
+  margin: 0 0 1rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.curriculum-subtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9) !important;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.carousel-container {
+  position: relative;
+  background: var(--color-card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+  padding: 2rem;
+  margin: 2rem auto 3rem;
+  max-width: 1000px;
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition-smooth);
+}
+
+.carousel-container:hover {
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.slide-content {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.image-wrapper {
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.5s ease;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+.curriculum-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, 
+    rgba(0, 0, 0, 0.8) 0%, 
+    transparent 100%);
+  padding: 2rem;
+  color: white;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.image-title {
+  font-size: 1.3rem;
+  color: #ffffff !important;
+  margin: 0;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--color-border);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--color-accent);
+  cursor: pointer;
+  z-index: 10;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+}
+
+.carousel-btn:hover:not(:disabled) {
+  background: rgba(76, 175, 80, 0.1);
+  border-color: var(--color-accent);
+  transform: translateY(-50%) scale(1.1);
+  color: #ffffff !important;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.prev-btn {
+  left: -30px;
+}
+
+.next-btn {
+  right: -30px;
+}
+
+.image-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  padding: 0;
+}
+
+.indicator.active {
+  background: var(--color-accent);
+  transform: scale(1.2);
+  box-shadow: 0 0 10px var(--color-accent);
+}
+
+.indicator:hover:not(.disabled) {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.indicator.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 3rem 0;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1.2rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-md);
+  min-width: 220px;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+}
+
+.btn-icon {
+  font-size: 1.3rem;
+}
+
+.canva-btn {
+  background: rgba(33, 150, 243, 0.2);
+  color: #2196F3 !important;
+  border-color: #2196F3;
+}
+
+.canva-btn:hover {
+  background: rgba(33, 150, 243, 0.3);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(33, 150, 243, 0.3);
+  color: #ffffff !important;
+}
+
+.page-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.8rem 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 25px;
+  border: 1px solid var(--color-border);
+  font-size: 1.1rem;
+  margin: 1rem auto;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.current-page {
+  color: var(--color-accent) !important;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.separator {
+  margin: 0 5px;
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.total-pages {
+  font-weight: 600;
+  color: #ffffff !important;
+}
+
+.curriculum-note {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  text-align: center;
+  max-width: 800px;
+  margin: 2rem auto;
+}
+
+.curriculum-note p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .slide-content {
+    height: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .curriculum-container {
+    padding: 1rem;
+  }
+  
+  .curriculum-header {
+    padding: 2rem 1rem;
+  }
+  
+  .curriculum-title {
+    font-size: 2.2rem;
+  }
+  
+  .curriculum-subtitle {
+    font-size: 1rem;
+  }
+  
+  .slide-content {
+    height: 500px;
+  }
+  
+  .carousel-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 1rem;
+  }
+  
+  .prev-btn {
+    left: 10px;
+  }
+  
+  .next-btn {
+    right: 10px;
+  }
+  
+  .action-btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    min-width: 200px;
+  }
+  
+  .image-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .curriculum-title {
+    font-size: 1.8rem;
+  }
+  
+  .slide-content {
+    height: 400px;
+  }
+  
+  .image-title {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+  
+  .action-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+}
